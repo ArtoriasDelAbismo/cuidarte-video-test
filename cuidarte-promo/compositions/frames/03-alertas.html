@@ -1,0 +1,297 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Gantari";
+      src: url("assets/fonts/Gantari-Regular.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: "Gantari", system-ui, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #root .clip {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Scene 1 - pale-cyan ground + faint teal dot grid (full-bleed on a clip layer) */
+    .f3-alertas-bg {
+      background-color: #e9f4f6;
+      background-image: radial-gradient(circle, rgba(0, 101, 114, 0.06) 1.8px, transparent 2px);
+      background-size: 48px 48px;
+      background-position: -1px -1px;
+    }
+
+    .f3-alertas-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .f3-alertas-col {
+      width: 1280px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .f3-alertas-eyebrow {
+      align-self: flex-start;
+      margin-left: 4px;
+      margin-bottom: 26px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #006572;
+      will-change: transform, opacity;
+    }
+
+    .f3-alertas-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Full-width white strip - product card: soft shadow + 10px radius */
+    .f3-alertas-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 24px 38px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
+      will-change: transform, opacity;
+    }
+
+    .f3-alertas-rowtext {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .f3-alertas-titleline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .f3-alertas-type {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #006572;
+    }
+
+    .f3-alertas-div {
+      flex-shrink: 0;
+      width: 1px;
+      height: 15px;
+      background: #006572;
+      opacity: 0.4;
+    }
+
+    .f3-alertas-name {
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: #006572;
+    }
+
+    .f3-alertas-meta {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: #6c6c6c;
+    }
+
+    /* Severity chip - product colours only, ~5px 10px pad, 5px radius, Gantari 400 12px */
+    .f3-alertas-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 66px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.2;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    .f3-alertas-chip--critica { background: #ff6c6c; color: #ffffff; }
+    .f3-alertas-chip--alta { background: #f3973c; color: #ffffff; }
+    .f3-alertas-chip--media { background: #f2e495; color: #006572; }
+
+    .f3-alertas-payoff {
+      margin-top: 52px;
+      align-self: center;
+      text-align: center;
+      font-size: 52px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #003f44;
+      will-change: transform;
+    }
+
+    .f3-alertas-word {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .f3-alertas-verb {
+      color: #006572;
+      font-weight: 700;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="03-alertas"
+    data-start="0"
+    data-duration="7.43"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div class="clip f3-alertas-bg" id="f3-alertas-bg" data-start="0" data-duration="7.43" data-track-index="0"></div>
+
+    <div class="clip f3-alertas-stage" id="f3-alertas-stage" data-start="0" data-duration="7.43" data-track-index="1">
+      <div class="f3-alertas-col">
+        <div class="f3-alertas-eyebrow" id="f3-alertas-eyebrow">Alertas</div>
+
+        <div class="f3-alertas-list">
+          <div class="f3-alertas-row" id="f3-alertas-row-1">
+            <div class="f3-alertas-rowtext">
+              <div class="f3-alertas-titleline">
+                <span class="f3-alertas-type">Ca&iacute;da reportada</span>
+                <span class="f3-alertas-div"></span>
+                <span class="f3-alertas-name">Juan Carlos Estrada</span>
+              </div>
+              <div class="f3-alertas-meta">Hace 2 horas</div>
+            </div>
+            <span class="f3-alertas-chip f3-alertas-chip--critica" id="f3-alertas-chip-1">Cr&iacute;tica</span>
+          </div>
+
+          <div class="f3-alertas-row" id="f3-alertas-row-2">
+            <div class="f3-alertas-rowtext">
+              <div class="f3-alertas-titleline">
+                <span class="f3-alertas-type">Internaci&oacute;n reciente</span>
+                <span class="f3-alertas-div"></span>
+                <span class="f3-alertas-name">Roberto Men&eacute;ndez</span>
+              </div>
+              <div class="f3-alertas-meta">Hace 4 horas</div>
+            </div>
+            <span class="f3-alertas-chip f3-alertas-chip--alta" id="f3-alertas-chip-2">Alta</span>
+          </div>
+
+          <div class="f3-alertas-row" id="f3-alertas-row-3">
+            <div class="f3-alertas-rowtext">
+              <div class="f3-alertas-titleline">
+                <span class="f3-alertas-type">Sin seguimiento</span>
+                <span class="f3-alertas-div"></span>
+                <span class="f3-alertas-name">Mar&iacute;a Anal&iacute;a Cu&ntilde;a</span>
+              </div>
+              <div class="f3-alertas-meta">Hace 5 horas</div>
+            </div>
+            <span class="f3-alertas-chip f3-alertas-chip--media" id="f3-alertas-chip-3">Media</span>
+          </div>
+        </div>
+
+        <div class="f3-alertas-payoff" id="f3-alertas-payoff"><span class="f3-alertas-word f3-alertas-verb">Actu&aacute;</span> <span class="f3-alertas-word">antes</span> <span class="f3-alertas-word">de</span> <span class="f3-alertas-word">que</span> <span class="f3-alertas-word">escale.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      var byId = function (id) { return document.getElementById(id); };
+      var eyebrow = byId("f3-alertas-eyebrow");
+      var rows = [byId("f3-alertas-row-1"), byId("f3-alertas-row-2"), byId("f3-alertas-row-3")];
+      var chips = [byId("f3-alertas-chip-1"), byId("f3-alertas-chip-2"), byId("f3-alertas-chip-3")];
+      var payoff = byId("f3-alertas-payoff");
+      var words = payoff.querySelectorAll(".f3-alertas-word");
+
+      // VO cues: "Una caida," ~0.4s / "una internacion," ~1.9s /
+      // "un seguimiento pendiente." ~3.2s / "El panel te avisa..." ~4.7s
+      var ROW_START = [0.40, 1.90, 3.20];
+      var CHIP_START = [0.78, 2.28, 3.58];
+
+      // Scene 1 (0.0-1.9s) - ground + dot grid hold; teal eyebrow "ALERTAS"
+      // reveals upper-left, then row 1 arrives on "Una caida,"
+      tl.fromTo(
+        eyebrow,
+        { autoAlpha: 0, y: -12 },
+        { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" },
+        0.05
+      );
+
+      // Scenes 1-3 - one alert row per spoken item: each strip slides in from the
+      // left (viewport-change-style lateral row entry, power3), its severity chip
+      // spring-pops at the right edge as the row settles (spring-pop-entrance).
+      for (var i = 0; i < 3; i++) {
+        tl.fromTo(
+          rows[i],
+          { x: -110, autoAlpha: 0 },
+          { x: 0, autoAlpha: 1, duration: 0.55, ease: "power3.out" },
+          ROW_START[i]
+        );
+        tl.fromTo(
+          chips[i],
+          { scale: 0.5, autoAlpha: 0 },
+          { scale: 1, autoAlpha: 1, duration: 0.44, ease: "power3.out" },
+          CHIP_START[i]
+        );
+      }
+
+      // Scene 4 (4.5-7.03s) - on "El panel te avisa antes de que escale." the
+      // payoff line lands centred below the list via a per-word staggered reveal
+      // (dynamic-content-sequencing); frame then holds still.
+      tl.fromTo(
+        words,
+        { autoAlpha: 0, y: 18 },
+        { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.075 },
+        4.70
+      );
+
+      // Held close - low-amplitude deterministic sine jitter on the payoff only
+      // (no repeat / yoyo; seek-safe onUpdate).
+      var jit = { t: 0 };
+      tl.to(
+        jit,
+        {
+          t: 1,
+          duration: 1.7,
+          ease: "none",
+          onUpdate: function () {
+            gsap.set(payoff, { y: Math.sin(jit.t * Math.PI * 6) * 1.2 });
+          }
+        },
+        5.30
+      );
+
+      // span the full frame window
+      tl.to({}, { duration: 7.03 }, 0);
+
+      window.__timelines["03-alertas"] = tl;
+    })();
+  </script>
+</template>

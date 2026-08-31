@@ -1,0 +1,60 @@
+SOURCE: https://cuidarte-dashboard.netlify.app/
+Sitio en vivo NO capturable en este entorno (sin navegador headless / faltan libs
+del sistema, sin sudo). Contenido reconstruido a partir del código fuente real del
+producto, que vive en este mismo repositorio (src/components/*.jsx + *.css).
+
+== MARCA ==
+CuidarteIA  ("Cuidarte.ia")
+Panel de control / dashboard para la gestión del cuidado de adultos mayores a
+nivel poblacional.
+
+== NAVEGACIÓN ==
+Mi población · Estado · Servicios · Prestadores · Alertas
+Versión 1.0
+
+== MI POBLACIÓN ==
+Adultos mayores activos: 3.273  (+12% vs el mes anterior)
+Nuevos ingresos: 1.427  (+5% vs el mes anterior)
+Edad promedio: 71
+Distribución por rango etáreo: 65-74 · 75-84 · +85
+Alto riesgo: 12  (Ver detalle)
+Distribución geográfica (mapa)
+
+== ESTADO (estado de salud de la población) ==
+Estables: 2.872 — 68% sin alertas activas
+Con alertas: 1.004 — 19% requieren seguimiento
+Seguimiento intensivo: 532 — 9% atención prioritaria
+Sin contacto: 125 — 4% sin novedad hace 3 días
+Gráfico "Alto riesgo" (serie mensual Ene–Dic)
+
+== PRESTADORES ==
+Prestadores activos: 14
+Tiempo promedio de aceptación: 4 min
+Ranking · Mayor demanda: Hospital Cullen, Sanatorio Garay, Hospital Iturraspe,
+Clínica Mayo, Grupo MIT, Sanatorio Santa Fe, Sanatorio Mayo, CEMAFE, IAPOS,
+Hospital Soyago
+Disponibilidad por zona (Zona centro / norte / sur / este / oeste) — Alta/Media/Baja
+Especialidades: Geriatría, Cardiología, Traumatología, Kinesiología, Oncología,
+Neumatología, Psiquiatría, Nefrología, y más.
+
+== SERVICIOS ==
+Solicitudes pendientes: 87
+Programados: 30
+Completados: 128
+Cancelados: 7
+Tabla de servicios: Paciente · Especialidad · Prestador · Fecha · Estado
+Estados: Completado · Pendiente · Programado · Cancelado
+Tipos: Enfermería, Kinesiología, Acompañante terapéutico, Nutrición, Psicología,
+Laboratorio, Diag. por imágenes, Cardiología.
+
+== ALERTAS ==
+Caída reportada — Juan Carlos Estrada — Crítica — Hace 2 horas
+Internaciones recientes — Roberto Menéndez — Alta — Hace 4 horas
+Sin seguimiento — María Analía Cuña — Media — Hace 5 horas
+Solicitudes demoradas — Alberto Martínez — Media — Hace 5 horas
+Ver detalle
+
+== PROPUESTA DE VALOR (para el promo) ==
+Todo el cuidado de una población de adultos mayores en un solo panel:
+quién está activo, quién está en riesgo, qué prestadores responden y qué alertas
+exigen acción — en tiempo real.

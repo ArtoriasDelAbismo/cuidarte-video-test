@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "preferences": {
+    "destination": {
+      "value": "youtube",
+      "confirmed_in": [
+        "cuidarte-promo"
+      ],
+      "updated_at": "2026-08-31T15:59:24.274Z"
+    },
+    "aspect": {
+      "value": "1920x1080",
+      "confirmed_in": [
+        "cuidarte-promo"
+      ],
+      "updated_at": "2026-08-31T15:59:24.299Z"
+    },
+    "language": {
+      "value": "es",
+      "confirmed_in": [
+        "cuidarte-promo"
+      ],
+      "updated_at": "2026-08-31T15:59:24.323Z"
+    },
+    "flow": {
+      "value": "automation",
+      "confirmed_in": [
+        "cuidarte-promo"
+      ],
+      "updated_at": "2026-08-31T15:59:24.343Z"
+    },
+    "storyboard": {
+      "value": "no",
+      "confirmed_in": [
+        "cuidarte-promo"
+      ],
+      "updated_at": "2026-08-31T15:59:24.367Z"
+    },
+    "style_preset.product-launch-video": {
+      "value": "blue-professional",
+      "confirmed_in": [
+        "cuidarte-promo"
+      ],
+      "updated_at": "2026-08-31T16:05:27.113Z"
+    },
+    "voice": {
+      "value": "001248bb63f847888d37b766ee8b3a47",
+      "confirmed_in": [
+        "cuidarte-promo"
+      ],
+      "updated_at": "2026-08-31T17:17:30.388Z"
+    }
+  },
+  "sightings": {}
+}

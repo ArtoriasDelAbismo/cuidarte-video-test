@@ -1,0 +1,199 @@
+<template>
+  <style>
+    /* ---- fonts: only families that ship with the project, project-root
+            relative src, with a real system fallback stack ---- */
+    @font-face {
+      font-family: "Gantari";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("assets/fonts/Gantari-Regular.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Gantari";
+      font-style: normal;
+      font-weight: 800;
+      font-display: block;
+      src: url("assets/fonts/Gantari-ExtraBold.woff2") format("woff2");
+    }
+
+    /* ---- frame root: styled via #root, never a class on the root element ---- */
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      container-type: size;
+      font-family: "Gantari", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* shared full-frame box for every timed layer */
+    #root .clip {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+
+    /* ---- full-bleed pale-cyan ground on its own clip layer (not #root) ---- */
+    #root [class~="f4-bg"] {
+      background-color: #e9f4f6;
+      background-image: radial-gradient(rgba(0, 101, 114, 0.05) 1.5px, transparent 1.6px);
+      background-size: 64px 64px;
+      background-position: center center;
+    }
+
+    /* ---- centred lockup stage ---- */
+    #root [class~="f4-stage"] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #root [class~="f4-lockup"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: -40px; /* nudge the cluster slightly above true centre */
+    }
+
+    #root [class~="f4-wordmark"] {
+      font-family: "Gantari", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 800;
+      font-size: 184px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #006572;
+      white-space: nowrap;
+      transform-origin: 50% 50%;
+      will-change: transform, opacity;
+    }
+
+    #root [class~="f4-rule-svg"] {
+      display: block;
+      width: 470px;
+      height: 6px;
+      margin-top: 42px;
+      overflow: visible;
+    }
+    #root [class~="f4-rule-path"] {
+      fill: none;
+      stroke: #a1e298;
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+
+    #root [class~="f4-url"] {
+      margin-top: 36px;
+      font-weight: 400;
+      font-size: 30px;
+      letter-spacing: 0.01em;
+      color: #5a6b6e;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="04-marca"
+    data-start="0"
+    data-duration="3.2"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div
+      id="f4-bg"
+      class="clip f4-bg"
+      data-start="0"
+      data-duration="3.2"
+      data-track-index="0"
+    ></div>
+
+    <div
+      id="f4-stage"
+      class="clip f4-stage"
+      data-start="0"
+      data-duration="3.2"
+      data-track-index="1"
+    >
+      <div class="f4-lockup">
+        <div id="f4-wordmark" class="f4-wordmark">CuidarteIA</div>
+        <svg
+          id="f4-rule-svg"
+          class="f4-rule-svg"
+          viewBox="0 0 470 6"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path id="f4-rule-path" class="f4-rule-path" d="M 3 3 L 467 3" />
+        </svg>
+        <div id="f4-url" class="f4-url">cuidarte-dashboard.netlify.app</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+
+      var root =
+        document.querySelector('[data-composition-id="04-marca"]') || document;
+      var wordmark = root.querySelector('[class~="f4-wordmark"]');
+      var rulePath = root.querySelector('[class~="f4-rule-path"]');
+      var url = root.querySelector('[class~="f4-url"]');
+
+      /* --- svg-path-draw setup: measure the mint rule so it draws on --- */
+      if (rulePath && typeof rulePath.getTotalLength === "function") {
+        var len = rulePath.getTotalLength() * 1.02;
+        rulePath.style.strokeDasharray = String(len);
+        rulePath.style.strokeDashoffset = String(len);
+      }
+
+      var tl = gsap.timeline({ paused: true });
+
+      /* seek-safe collapsed states — immediate gsap.set so they render at t=0 */
+      gsap.set(wordmark, { scale: 0, opacity: 0, rotation: -2 });
+      gsap.set(url, { opacity: 0, y: 12 });
+
+      /* --- Scene 1 (0.0-1.0s): pale-cyan field is present from t=0; on the
+             voiceover "CuidarteIA." the wordmark spring-pops whole from
+             scale 0 at dead centre. The one deliberate spring of the video,
+             held to a long-tail settle (power3.out, faint rotation resolve,
+             no overshoot). Hero is up well before t = 0.5s. --- */
+      tl.fromTo(
+        wordmark,
+        { scale: 0, opacity: 0, rotation: -2 },
+        { scale: 1, opacity: 1, rotation: 0, duration: 0.62, ease: "power3.out" },
+        0.05
+      );
+
+      /* --- Scene 2 (1.0-1.7s): the mint-green rule draws itself
+             left-to-right beneath the wordmark (svg-path-draw, brand-green
+             #a1e298), a steady pen trace. --- */
+      tl.to(
+        rulePath,
+        { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" },
+        1.02
+      );
+
+      /* --- Scene 3 (1.7-3.2s): "cuidarte-dashboard.netlify.app" fades up in
+             muted #5a6b6e below the rule on a simple opacity settle (power3),
+             then the lockup holds dead-still to the render end. This is the
+             final frame — the cut is its only exit. --- */
+      tl.fromTo(
+        url,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.46, ease: "power3.out" },
+        1.75
+      );
+
+      /* full-span anchor so the sub-composition timeline spans the whole 3.2s
+         hold (no motion — a quiet final settle) */
+      tl.to({}, { duration: 3.2 }, 0);
+
+      window.__timelines["04-marca"] = tl;
+    })();
+  </script>
+</template>

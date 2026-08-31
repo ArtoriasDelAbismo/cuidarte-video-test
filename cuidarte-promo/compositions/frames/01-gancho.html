@@ -1,0 +1,273 @@
+<template>
+  <style>
+    /* ---- fonts (project-root relative; real system fallback stack) ---- */
+    @font-face {
+      font-family: "Gantari";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("assets/fonts/Gantari-Regular.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Gantari";
+      font-style: normal;
+      font-weight: 600;
+      font-display: block;
+      src: url("assets/fonts/Gantari-SemiBold.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Gantari";
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url("assets/fonts/Gantari-Bold.woff2") format("woff2");
+    }
+
+    /* ---- frame root: style via #root, never a class on it ---- */
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      container-type: size;
+      background: transparent;
+      font-family: "Gantari", system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* shared full-frame box for timed layers */
+    .clip {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+
+    /* ---- full-bleed pale-cyan ground on its own clip layer, not #root ---- */
+    #f1-bg {
+      background-color: #e9f4f6;
+    }
+
+    /* ---- faint teal 3x3 dot grid, midground, well above the 896px keep-out ---- */
+    #f1-grid {
+      position: absolute;
+      left: 50%;
+      top: 170px;
+      width: 820px;
+      height: 620px;
+      margin-left: -410px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      place-items: center;
+    }
+    .f1-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #006572;
+      opacity: 0.12;
+    }
+
+    /* ---- centred type stage (biased slightly above true centre) ---- */
+    #f1-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 132px;
+    }
+    #f1-lockup {
+      text-align: center;
+      will-change: transform;
+    }
+
+    #f1-line1 {
+      margin: 0 0 22px;
+      font-family: "Gantari", system-ui, "Segoe UI", Roboto, sans-serif;
+      font-size: 76px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.14;
+      color: #003f44;
+      white-space: nowrap;
+    }
+    .f1-word {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+
+    #f1-line2 {
+      font-family: "Gantari", system-ui, "Segoe UI", Roboto, sans-serif;
+      font-size: 116px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: #006572;
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    #f1-rule {
+      width: 60px;
+      height: 4px;
+      border-radius: 2px;
+      background: #006572;
+      margin: 34px auto 0;
+      will-change: transform;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="01-gancho"
+    data-start="0"
+    data-duration="5.83"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div
+      id="f1-bg"
+      class="clip"
+      data-start="0"
+      data-duration="5.83"
+      data-track-index="0"
+    >
+      <div id="f1-grid">
+        <span class="f1-dot"></span>
+        <span class="f1-dot"></span>
+        <span class="f1-dot"></span>
+        <span class="f1-dot"></span>
+        <span class="f1-dot"></span>
+        <span class="f1-dot"></span>
+        <span class="f1-dot"></span>
+        <span class="f1-dot"></span>
+        <span class="f1-dot"></span>
+      </div>
+    </div>
+
+    <div
+      id="f1-stage"
+      class="clip"
+      data-start="0"
+      data-duration="5.83"
+      data-track-index="1"
+    >
+      <div id="f1-lockup">
+        <div id="f1-line1">
+          <span class="f1-word">Miles</span>
+          <span class="f1-word">de</span>
+          <span class="f1-word">adultos</span>
+          <span class="f1-word">mayores.</span>
+        </div>
+        <div id="f1-line2">Un solo panel.</div>
+        <div id="f1-rule"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+
+      var root =
+        document.querySelector('[data-composition-id="01-gancho"]') || document;
+      var q = function (s) { return root.querySelector(s); };
+      var qa = function (s) {
+        return Array.prototype.slice.call(root.querySelectorAll(s));
+      };
+
+      var grid = q("#f1-grid");
+      var words = qa(".f1-word");
+      var line1 = q("#f1-line1");
+      var line2 = q("#f1-line2");
+      var rule = q("#f1-rule");
+      var lockup = q("#f1-lockup");
+
+      var tl = gsap.timeline({ paused: true });
+
+      /* full-span anchor so the sub-composition timeline covers the whole frame */
+      tl.to({}, { duration: 5.43 }, 0);
+
+      /* seek-safe initial states (applied at t=0 so scrubbing before a cue stays clean) */
+      tl.set(grid, { opacity: 0 }, 0);
+      tl.set(words, { opacity: 0, yPercent: 60, filter: "blur(8px)" }, 0);
+      tl.set(line2, { opacity: 0, y: 30, scale: 1.06 }, 0);
+      tl.set(rule, { scaleX: 0, transformOrigin: "left center" }, 0);
+
+      /* ---- Scene 1 (0.0-2.6s) — VO "Miles de adultos mayores."
+             pale field + teal dot grid resolve in; line 1 arrives by
+             per-word staggered reveal on a power3 long-tail settle, then
+             holds through the VO pause. ---- */
+      tl.fromTo(
+        grid,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.6, ease: "power2.out" },
+        0.08
+      );
+      tl.fromTo(
+        words,
+        { opacity: 0, yPercent: 60, filter: "blur(8px)" },
+        {
+          opacity: 1,
+          yPercent: 0,
+          filter: "blur(0px)",
+          duration: 0.52,
+          ease: "power3.out",
+          stagger: 0.16,
+        },
+        0.12
+      );
+
+      /* ---- Scene 2 (2.6-4.4s) — VO "Un solo panel para cuidarlos a todos."
+             line 1 lifts a little and dims to muted; line 2 "Un solo panel."
+             drops in beneath it as a discrete line swap and becomes the
+             dominant element (~1.5:1 size + teal colour contrast). ---- */
+      tl.to(
+        line1,
+        {
+          y: -18,
+          scale: 0.88,
+          color: "#5a6b6e",
+          duration: 0.5,
+          ease: "power3.out",
+        },
+        2.6
+      );
+      tl.fromTo(
+        line2,
+        { opacity: 0, y: 30, scale: 1.06 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power4.out" },
+        2.74
+      );
+
+      /* ---- Scene 3 (4.4-5.43s) — a 60x4 teal accent rule wipes in
+             left-to-right under line 2; the two-line lockup holds still
+             with a single low-amplitude, self-cancelling settle (no drift,
+             no repeat). ---- */
+      tl.fromTo(
+        rule,
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.42, ease: "power3.out" },
+        4.44
+      );
+
+      var jitter = { p: 0 };
+      tl.to(
+        jitter,
+        {
+          p: Math.PI * 2,
+          duration: 0.9,
+          ease: "none",
+          onUpdate: function () {
+            lockup.style.transform =
+              "translateY(" + (Math.sin(jitter.p) * 1.4).toFixed(3) + "px)";
+          },
+        },
+        4.5
+      );
+
+      window.__timelines["01-gancho"] = tl;
+    })();
+  </script>
+</template>

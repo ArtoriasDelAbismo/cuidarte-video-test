@@ -1,0 +1,429 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Gantari";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("assets/fonts/Gantari-Regular.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Gantari";
+      font-style: normal;
+      font-weight: 500;
+      font-display: block;
+      src: url("assets/fonts/Gantari-Medium.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Gantari";
+      font-style: normal;
+      font-weight: 600;
+      font-display: block;
+      src: url("assets/fonts/Gantari-SemiBold.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Gantari";
+      font-style: normal;
+      font-weight: 700;
+      font-display: block;
+      src: url("assets/fonts/Gantari-Bold.woff2") format("woff2");
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      container-type: size;
+      font-family: "Gantari", system-ui, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #root .clip {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+
+    /* Scene 1 — full-bleed pale-cyan ground on a dedicated clip layer */
+    #root [class~="f2-bg"] {
+      background-color: #e9f4f6;
+    }
+
+    /* faint teal dot grid — midground depth (kept above the 896px keep-out via mask) */
+    #root [class~="f2-grid"] {
+      background-image: radial-gradient(circle, rgba(0, 101, 114, 0.07) 1.8px, transparent 2px);
+      background-size: 52px 52px;
+      background-position: -1px -1px;
+      -webkit-mask-image: linear-gradient(180deg, #000 0 78%, transparent 92%);
+      mask-image: linear-gradient(180deg, #000 0 78%, transparent 92%);
+    }
+
+    #root [class~="f2-eyebrow"] {
+      position: absolute;
+      left: 200px;
+      top: 148px;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #006572;
+      will-change: transform, opacity;
+    }
+
+    #root [class~="f2-cluster"] {
+      position: absolute;
+      left: 200px;
+      top: 226px;
+      width: 1520px;
+      height: 574px;
+      display: flex;
+      gap: 40px;
+    }
+
+    #root [class~="f2-card"] {
+      background: #ffffff;
+      border: 1.5px solid rgba(0, 101, 114, 0.2);
+      border-radius: 10px;
+      box-shadow: 0 4px 4px rgba(0, 0, 0, 0.15);
+      will-change: transform, opacity;
+    }
+
+    #root [class~="f2-card-primary"] {
+      width: 680px;
+      height: 574px;
+      padding: 52px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #root [class~="f2-col"] {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+
+    #root [class~="f2-card-age"] {
+      height: 250px;
+      padding: 44px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    #root [class~="f2-card-donut"] {
+      height: 290px;
+      padding: 40px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    #root [class~="f2-label"] {
+      font-size: 29px;
+      font-weight: 500;
+      color: #5a6b6e;
+      will-change: opacity, transform;
+    }
+
+    #root [class~="f2-counter-wrap"] {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+      margin-top: 10px;
+    }
+
+    #root [class~="f2-counter"] {
+      display: inline-block;
+      min-width: 380px;
+      font-variant-numeric: tabular-nums;
+      font-size: 142px;
+      font-weight: 700;
+      line-height: 1;
+      color: #006572;
+      transform-origin: left bottom;
+    }
+
+    #root [class~="f2-chip"] {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 28px;
+      padding: 10px 22px;
+      border-radius: 100px;
+      background: #a1e298;
+      color: #003f44;
+      font-size: 27px;
+      font-weight: 700;
+      white-space: nowrap;
+      transform-origin: left center;
+      will-change: transform, opacity;
+    }
+
+    #root [class~="f2-sub"] {
+      font-size: 20px;
+      font-weight: 500;
+      color: #4a5b60;
+      margin-top: 16px;
+    }
+
+    #root [class~="f2-age"] {
+      font-size: 110px;
+      font-weight: 700;
+      line-height: 1;
+      color: #006572;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #root [class~="f2-donut-row"] {
+      display: flex;
+      align-items: center;
+      gap: 42px;
+    }
+
+    #root [class~="f2-donut"] {
+      width: 190px;
+      height: 190px;
+      flex: none;
+    }
+
+    #root [class~="f2-arc"] {
+      fill: none;
+      stroke-width: 26;
+      stroke-linecap: butt;
+    }
+
+    #root [class~="f2-legend"] {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    #root [class~="f2-legend-row"] {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 25px;
+      font-weight: 500;
+      color: #003f44;
+      will-change: transform, opacity;
+    }
+
+    #root [class~="f2-swatch"] {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      flex: none;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="02-panorama"
+    data-start="0"
+    data-duration="6.09"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div class="clip f2-bg" id="f2-bg" data-start="0" data-duration="6.09" data-track-index="0"></div>
+    <div class="clip f2-grid" id="f2-grid" data-start="0" data-duration="6.09" data-track-index="1"></div>
+
+    <div class="clip f2-stage" id="f2-stage" data-start="0" data-duration="6.09" data-track-index="2">
+      <div class="f2-eyebrow" id="f2-eyebrow">MI POBLACI&Oacute;N &middot; EN TIEMPO REAL</div>
+
+      <div class="f2-cluster">
+        <div class="f2-card f2-card-primary" id="f2-card-primary">
+          <div class="f2-label" id="f2-label-primary">Adultos mayores activos</div>
+          <div class="f2-counter-wrap" id="f2-counter-wrap">
+            <span class="f2-counter" id="f2-counter">0</span>
+            <span class="f2-chip" id="f2-chip">&#9650;&nbsp;12%</span>
+          </div>
+          <div class="f2-sub" id="f2-sub">vs. el mes anterior</div>
+        </div>
+
+        <div class="f2-col">
+          <div class="f2-card f2-card-age" id="f2-card-age">
+            <div class="f2-label">Edad promedio</div>
+            <div class="f2-age">71</div>
+          </div>
+
+          <div class="f2-card f2-card-donut" id="f2-card-donut">
+            <div class="f2-label">Rango et&aacute;reo</div>
+            <div class="f2-donut-row">
+              <svg class="f2-donut" viewBox="0 0 200 200" aria-hidden="true">
+                <circle
+                  class="f2-arc"
+                  transform="rotate(-90 100 100)"
+                  stroke="#003f44"
+                  stroke-dasharray="268 502.655"
+                  stroke-dashoffset="268"
+                  cx="100"
+                  cy="100"
+                  r="80"
+                />
+                <circle
+                  class="f2-arc"
+                  transform="rotate(102 100 100)"
+                  stroke="#006572"
+                  stroke-dasharray="154 502.655"
+                  stroke-dashoffset="154"
+                  cx="100"
+                  cy="100"
+                  r="80"
+                />
+                <circle
+                  class="f2-arc"
+                  transform="rotate(212 100 100)"
+                  stroke="#a1e298"
+                  stroke-dasharray="74 502.655"
+                  stroke-dashoffset="74"
+                  cx="100"
+                  cy="100"
+                  r="80"
+                />
+              </svg>
+              <div class="f2-legend">
+                <div class="f2-legend-row"><span class="f2-swatch" style="background: #003f44"></span>65-74</div>
+                <div class="f2-legend-row"><span class="f2-swatch" style="background: #006572"></span>75-84</div>
+                <div class="f2-legend-row"><span class="f2-swatch" style="background: #a1e298"></span>+85</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+
+      var root = document.querySelector('[data-composition-id="02-panorama"]') || document;
+      var byId = function (id) { return root.querySelector("#" + id); };
+
+      var grid = byId("f2-grid");
+      var eyebrow = byId("f2-eyebrow");
+      var cardPrimary = byId("f2-card-primary");
+      var labelPrimary = byId("f2-label-primary");
+      var counterWrap = byId("f2-counter-wrap");
+      var counter = byId("f2-counter");
+      var chip = byId("f2-chip");
+      var sub = byId("f2-sub");
+      var cardAge = byId("f2-card-age");
+      var cardDonut = byId("f2-card-donut");
+      var arcs = Array.prototype.slice.call(root.querySelectorAll('[class~="f2-arc"]'));
+      var legendRows = Array.prototype.slice.call(root.querySelectorAll('[class~="f2-legend-row"]'));
+
+      var tl = gsap.timeline({ paused: true });
+
+      // Seek-safe collapsed states for pieces that arrive after t=0
+      tl.set(counterWrap, { opacity: 0 }, 0);
+      tl.set(counter, { scale: 0.56 }, 0);
+
+      // ---- Scene 1 (0.0-1.6s) — "Tu poblacion en vivo:" ----
+      // pale ground holds; dot grid settles; teal eyebrow reveals upper-left;
+      // primary white card seats left-of-centre (Asymmetric 60/40), number field still empty.
+      tl.fromTo(grid, { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0);
+      tl.fromTo(
+        eyebrow,
+        { opacity: 0, y: -12 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" },
+        0.1
+      );
+      tl.fromTo(
+        cardPrimary,
+        { opacity: 0, y: 26, scale: 0.97 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" },
+        0.14
+      );
+      tl.fromTo(
+        labelPrimary,
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" },
+        0.5
+      );
+
+      // ---- Scene 2 (1.6-3.0s) — "quien esta activo" ----
+      // the spine: primary value counts 0 -> 3.273 with transform-scale growth on a
+      // heavy long-tail ease (counting-dynamic-scale); mint delta chip spring-pops as it settles.
+      var COUNT_AT = 1.62;
+      var COUNT_DUR = 1.12;
+      var COUNT_EASE = "power4.out";
+      var o = { v: 0 };
+
+      tl.to(counterWrap, { opacity: 1, duration: 0.3, ease: "power1.out" }, 1.5);
+      tl.to(
+        o,
+        {
+          v: 3273,
+          duration: COUNT_DUR,
+          ease: COUNT_EASE,
+          onUpdate: function () {
+            counter.textContent = Math.round(o.v).toLocaleString("de-DE");
+          },
+        },
+        COUNT_AT
+      );
+      tl.fromTo(
+        counter,
+        { scale: 0.56 },
+        { scale: 1, duration: COUNT_DUR, ease: COUNT_EASE },
+        COUNT_AT
+      );
+      // mint "▲ 12%" delta chip — spring-pop-entrance, smooth settle (no overshoot)
+      tl.fromTo(
+        chip,
+        { scale: 0, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.55, ease: "power3.out" },
+        2.72
+      );
+      tl.fromTo(sub, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 2.9);
+
+      // ---- Scene 3 (3.0-4.2s) — "su edad" ----
+      // secondary "Edad promedio 71" card (teal numeral) reveals to the right,
+      // expanding outward from the cluster centre (center-outward-expansion).
+      tl.fromTo(
+        cardAge,
+        { opacity: 0, scale: 0.6, x: -150, y: 116 },
+        { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.66, ease: "power3.out" },
+        3.05
+      );
+
+      // ---- Scene 4 (4.2-5.59s) — "como se distribuye" ----
+      // compact donut card "Rango etareo" reveals below; three arcs draw in
+      // (deep-teal / teal / mint); legend rows follow. Then hold the read, still.
+      tl.fromTo(
+        cardDonut,
+        { opacity: 0, scale: 0.94, y: 26 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "power3.out" },
+        4.2
+      );
+      arcs.forEach(function (el, i) {
+        var len = parseFloat(el.getAttribute("stroke-dasharray"));
+        tl.fromTo(
+          el,
+          { strokeDashoffset: len },
+          { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" },
+          4.38 + i * 0.16
+        );
+      });
+      tl.fromTo(
+        legendRows,
+        { opacity: 0, x: -16 },
+        { opacity: 1, x: 0, duration: 0.34, stagger: 0.09, ease: "power2.out" },
+        4.66
+      );
+
+      // span the full frame window — all three cards resolved, held still
+      tl.to({}, { duration: 5.59 }, 0);
+
+      window.__timelines["02-panorama"] = tl;
+    })();
+  </script>
+</template>
